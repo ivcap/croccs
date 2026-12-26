@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CROCCS na Institutu Ruđer Bošković — pristup laboratorijima, opremi i stručnosti za razvoj i testiranje poluvodičkih tehnologija.">
+  <meta name="theme-color" content="#071a2b">
+  <title>CROCCS na IRB-u | Od ideje do čipa</title>
+  <style>
+    :root {
+      --navy:#071a2b; --navy2:#0b2940; --blue:#145b83; --cyan:#5ee1df;
+      --mint:#b6f3df; --ink:#142638; --muted:#607487; --paper:#f4f8fa;
+      --white:#fff; --line:#dce7ed; --orange:#ffbd75; --radius:22px;
+      --shadow:0 18px 55px rgba(6,29,48,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{background:#041321;color:#b8cbd7;font-size:.82rem;padding:9px 0}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(7,26,43,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:white}
+    .brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-weight:800;letter-spacing:.02em}
+    .brandmark{width:42px;height:42px;border:1px solid rgba(94,225,223,.65);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:1.1rem;font-weight:900}
+    .brand small{display:block;color:#a8bdca;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+    nav{display:flex;align-items:center;gap:25px;font-size:.9rem}
+    nav a{text-decoration:none;color:#d4e0e8}
+    nav a:hover{color:var(--cyan)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:750;transition:.2s}
+    .nav-cta{background:var(--cyan);color:var(--navy);font-size:.88rem}
+    .btn:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 25%,rgba(35,153,173,.28),transparent 30%),linear-gradient(125deg,#071a2b 0%,#0a2b43 60%,#10465c 100%);color:white;padding:92px 0 84px}
+    .hero:after{content:"";position:absolute;width:570px;height:570px;border:1px solid rgba(94,225,223,.15);border-radius:50%;right:-150px;top:-150px;box-shadow:0 0 0 55px rgba(94,225,223,.035),0 0 0 110px rgba(94,225,223,.025)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--cyan)}
+    h1{font-size:clamp(2.7rem,5.4vw,5rem);line-height:1.04;letter-spacing:-.055em;margin:20px 0 23px;max-width:760px}
+    h1 span{color:var(--cyan)}
+    .hero p{font-size:1.12rem;color:#c5d6e0;max-width:650px;margin:0 0 30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{background:var(--cyan);color:var(--navy)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.32);color:white}
+    .hero-note{margin-top:24px;color:#a9c0cd;font-size:.83rem}
+    .chip-visual{min-height:340px;position:relative;display:grid;place-items:center}
+    .chip{width:min(310px,75vw);aspect-ratio:1;border:1px solid rgba(94,225,223,.65);background:linear-gradient(145deg,rgba(94,225,223,.15),rgba(12,46,68,.65));box-shadow:0 0 70px rgba(94,225,223,.12),inset 0 0 55px rgba(94,225,223,.08);transform:rotate(-8deg);border-radius:28px;display:grid;place-items:center;position:relative}
+    .chip:before,.chip:after{content:"";position:absolute;inset:22px;border:1px solid rgba(94,225,223,.28);border-radius:18px}
+    .chip:after{inset:48px;border-style:dashed}
+    .chip-core{width:112px;height:112px;border-radius:22px;background:linear-gradient(135deg,#5ee1df,#a6f1d7);color:#082238;display:grid;place-items:center;font-size:2rem;font-weight:900;box-shadow:0 0 45px rgba(94,225,223,.35);z-index:1}
+    .orbit{position:absolute;width:100%;height:100%;border:1px solid rgba(94,225,223,.14);border-radius:50%;transform:scale(.88) rotate(25deg)}
+    .float-tag{position:absolute;background:#103b53;border:1px solid rgba(94,225,223,.35);padding:10px 14px;border-radius:12px;color:#d9f9f1;font-size:.78rem;box-shadow:var(--shadow)}
+    .tag-one{top:12%;right:0}.tag-two{bottom:12%;left:0}
+    .stats{background:white;border-bottom:1px solid var(--line)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0}
+    .stat{padding:7px 24px;border-right:1px solid var(--line)}
+    .stat:first-child{padding-left:0}.stat:last-child{border:0}
+    .stat strong{display:block;color:var(--navy);font-size:1.75rem;line-height:1.2;letter-spacing:-.04em}
+    .stat span{font-size:.82rem;color:var(--muted)}
+    section{padding:86px 0}
+    .section-head{max-width:700px;margin-bottom:38px}
+    .kicker{color:#147c88;font-size:.76rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+    h2{font-size:clamp(2rem,3.5vw,3.1rem);line-height:1.12;letter-spacing:-.045em;color:var(--navy);margin:12px 0 15px}
+    .section-head p{color:var(--muted);font-size:1.05rem;margin:0}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+    .intro-copy p{color:#526779;margin:0 0 16px}
+    .quote{padding:26px 28px;background:#e8f5f4;border-left:4px solid #35b8b2;border-radius:0 16px 16px 0;color:#17404b;font-size:1.02rem}
+    .quote strong{display:block;margin-top:12px;font-size:.83rem;color:#52727a}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .pillar{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:0 8px 28px rgba(10,40,60,.04)}
+    .num{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#e3f7f4;color:#087c80;font-weight:900;margin-bottom:23px}
+    .pillar h3,.service h3{margin:0 0 9px;color:var(--navy);font-size:1.12rem}
+    .pillar p,.service p{margin:0;color:var(--muted);font-size:.92rem}
+    .services{background:#eaf1f5}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{background:white;border:1px solid #dce7ed;border-radius:18px;padding:23px}
+    .service .icon{font-size:1.45rem;margin-bottom:16px}
+    .service ul{padding-left:18px;margin:14px 0 0;color:#526779;font-size:.87rem}
+    .service li{margin:6px 0}
+    .lab-band{background:var(--navy);color:white;padding:0;overflow:hidden}
+    .lab-grid{display:grid;grid-template-columns:1fr 1fr;min-height:390px}
+    .lab-copy{padding:72px 55px 72px max(22px,calc((100vw - 1160px)/2))}
+    .lab-copy h2{color:white}.lab-copy p{color:#b9cbd6}
+    .lab-copy .kicker{color:var(--cyan)}
+    .lab-visual{background:linear-gradient(135deg,rgba(8,35,54,.2),rgba(8,35,54,.78)),repeating-linear-gradient(90deg,rgba(94,225,223,.09) 0 1px,transparent 1px 42px),repeating-linear-gradient(0deg,rgba(94,225,223,.09) 0 1px,transparent 1px 42px),#12516a;display:grid;place-items:center;min-height:390px;position:relative}
+    .wafer{width:250px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#b4dfe0 0 2px,#4c9da8 3px 4px,#174b65 5px 8px);border:8px solid #a9d8d8;box-shadow:0 25px 70px rgba(0,0,0,.35);position:relative}
+    .wafer:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,.55),transparent 45%,rgba(0,0,0,.18))}
+    .support{background:white}
+    .support-card{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:35px 40px;border-radius:24px;background:linear-gradient(120deg,#e7f8f3,#edf5fa);border:1px solid #d4e9e7}
+    .support-card h2{font-size:2rem;margin-top:8px}
+    .support-card p{color:#526779;max-width:700px;margin-bottom:0}
+    .support-amount{font-size:2rem;font-weight:900;color:#087b78;white-space:nowrap;letter-spacing:-.05em}
+    .support-amount small{display:block;font-size:.72rem;letter-spacing:0;color:#58747a;font-weight:650;text-align:right}
+    .fineprint{font-size:.78rem;color:#718391;margin-top:14px}
+    .partners{background:#f0f5f7}
+    .partner-list{display:flex;flex-wrap:wrap;gap:10px}
+    .partner{background:white;border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:#365266;font-size:.88rem;font-weight:700}
+    .logo-section{background:#fff;padding:62px 0 70px;border-top:1px solid var(--line)}
+    .logo-heading{text-align:center;max-width:720px;margin:0 auto 30px}
+    .logo-heading h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+    .logo-heading p{color:var(--muted);margin:0}
+    .logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+    .logo-slot{min-height:112px;padding:17px 12px;border:1px solid var(--line);border-radius:15px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#506678;font-size:.78rem;font-weight:750}
+    .logo-slot img{display:block;max-width:100%;width:100%;height:55px;object-fit:contain}
+    .logo-slot img:not([src]),.logo-slot img[src=""]{display:none}
+    .logo-slot img[hidden]+span{display:block}
+    .logo-slot span{display:block}
+    .logo-note{text-align:center;color:#718391;font-size:.76rem;margin:18px 0 0}
+    .logo-note code{background:#eef3f6;padding:2px 5px;border-radius:4px}
+    .contact{background:linear-gradient(120deg,#0a263b,#0d4257);color:white}
+    .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    .contact h2{color:white}.contact p{color:#c1d2dc;max-width:650px}
+    .contact-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:25px}
+    .contact-box a{color:var(--cyan);font-weight:750;text-decoration:none}
+    footer{background:#041321;color:#9eb3c0;padding:25px 0;font-size:.8rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    footer a{color:#c6d7e0;text-decoration:none}
+    .source{margin-top:12px;color:#8199a8;font-size:.74rem}
+    @media(max-width:850px){nav{gap:13px}nav a:not(.nav-cta){display:none}.hero-grid,.intro-grid,.lab-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:70px 0}.chip-visual{min-height:290px}.pillars,.service-grid{grid-template-columns:1fr 1fr}.lab-copy{padding:60px 22px}.support-card{grid-template-columns:1fr}.support-amount small{text-align:left}.logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:560px){.wrap{width:min(100% - 32px,1160px)}.topbar .wrap{font-size:.72rem}.nav{min-height:66px}.brandmark{width:37px;height:37px}.nav-cta{padding:10px 13px;font-size:.78rem}.hero{padding:58px 0}.hero-grid{gap:12px}h1{font-size:2.8rem}.chip-visual{min-height:260px}.chip{width:220px}.float-tag{font-size:.68rem}.stats-grid{grid-template-columns:1fr 1fr;row-gap:17px}.stat:nth-child(2){border:0}.stat:nth-child(3){padding-left:0}section{padding:64px 0}.pillars,.service-grid{grid-template-columns:1fr}.support-card{padding:26px}.support-amount{font-size:1.7rem}.logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.logo-slot{min-height:100px}.lab-visual{min-height:280px}.wafer{width:195px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>INSTITUT RUĐER BOŠKOVIĆ · ZAGREB</span><span>Hrvatski centar kompetentnosti za poluvodiče</span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#pocetna" aria-label="CROCCS na IRB-u — početna">
+        <span class="brandmark">C</span><span>CROCCS <small>na Institutu Ruđer Bošković</small></span>
+      </a>
+      <nav aria-label="Glavna navigacija">
+        <a href="#o-centru">O centru</a><a href="#usluge">Usluge</a><a href="#infrastruktura">Laboratoriji</a><a href="#potpore">Potpore</a>
+        <a class="nav-cta" href="https://croccs.fer.hr/hr/2026/10/28/otvoren-javni-poziv-za-koristenje-usluga-hrvatskog-centra-kompetentnosti-za-poluvodice-2/">Javni poziv ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="pocetna">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Poluvodiči · Istraživanje · Inovacije</div>
+          <h1>Od ideje do <span>funkcionalnog čipa.</span></h1>
+          <p>Otvaramo vrata naprednih laboratorija, istraživačke opreme i znanja Instituta Ruđer Bošković poduzećima koja razvijaju poluvodičke materijale, elektroničke komponente i uređaje.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#usluge">Istražite usluge <span>→</span></a>
+            <a class="btn btn-ghost" href="mailto:croccs@fer.hr">Kontaktirajte CROCCS</a>
+          </div>
+          <div class="hero-note">Dio Hrvatskog centra kompetentnosti za poluvodiče (CROCCS)</div>
+        </div>
+        <div class="chip-visual" aria-hidden="true">
+          <div class="orbit"></div><div class="chip"><div class="chip-core">CRO<br>CCS</div></div>
+          <div class="float-tag tag-one">Istraživanje materijala</div><div class="float-tag tag-two">Testiranje i karakterizacija</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap stats-grid">
+        <div class="stat"><strong>13</strong><span>specijaliziranih IRB usluga</span></div>
+        <div class="stat"><strong>3</strong><span>područja stručne podrške</span></div>
+        <div class="stat"><strong>6</strong><span>partnera u CROCCS konzorciju</span></div>
+        <div class="stat"><strong>do 100%</strong><span>potpore za određene prihvatljive usluge</span></div>
+      </div>
+    </div>
+
+    <section id="o-centru">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Znanost u službi industrije</div><h2>Napredna infrastruktura. Konkretna podrška.</h2><p>Razvoj čipa traži više od dobre ideje. Potrebni su precizna mjerenja, specijalizirani procesi i stručnjaci koji mogu pomoći razumjeti ponašanje materijala i uređaja.</p></div>
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p>U sklopu Hrvatskog centra kompetentnosti za poluvodiče (CROCCS), Institut Ruđer Bošković stavlja svoje istraživačke kapacitete i ekspertizu u fizici poluvodiča, znanosti o materijalima, nanotehnologiji i primjeni ionskih snopova na raspolaganje gospodarstvu.</p>
+            <p>Poduzeća mogu provjeriti tehnološke koncepte, identificirati nedostatke prototipova i prikupiti podatke potrebne za daljnji razvoj — bez ulaganja u vlastitu specijaliziranu istraživačku infrastrukturu.</p>
+          </div>
+          <div class="quote">„Poduzetnicima se omogućuje da provjere svoje tehnološke koncepte, identificiraju nedostatke prototipova i prikupe podatke potrebne za daljnji razvoj proizvoda.”<strong>— dr. sc. David M. Smith, ravnatelj IRB-a</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap pillars">
+        <article class="pillar"><div class="num">01</div><h3>Procesiranje materijala</h3><p>Obrada i modifikacija materijala te izrada tankih slojeva i mikroelektroničkih struktura.</p></article>
+        <article class="pillar"><div class="num">02</div><h3>Karakterizacija</h3><p>Analiza sastava, strukture, debljine te električkih i optičkih svojstava poluvodičkih materijala.</p></article>
+        <article class="pillar"><div class="num">03</div><h3>Ispitivanje uređaja</h3><p>Provjera električnih i optičkih svojstava komponenti, senzora i elektroničkih sklopova.</p></article>
+      </div>
+    </section>
+
+    <section class="services" id="usluge">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Što nudimo</div><h2>13 specijaliziranih usluga IRB-a</h2><p>Od obrade uzoraka do detaljne analize materijala i funkcionalnog ispitivanja uređaja.</p></div>
+        <div class="service-grid">
+          <article class="service"><div class="icon">⚛️</div><h3>Procesiranje materijala</h3><p>Tehnologije za ciljanu obradu i pripremu poluvodičkih struktura.</p><ul><li>Implantacija ionskim snopom</li><li>Nanošenje tankih filmova magnetronskim raspršivanjem</li><li>Pristup opremi čiste sobe</li></ul></article>
+          <article class="service"><div class="icon">⌕</div><h3>Karakterizacija materijala</h3><p>Uvid u kemijski sastav, nanostrukturu i optička svojstva uzoraka.</p><ul><li>Elektro- i fotoluminiscencija</li><li>TOF-ERDA, RBS i PIXE</li><li>SAXS i XRR</li><li>Mjerenje kvantne učinkovitosti</li><li>Mikro-Ramanova spektroskopija</li><li>Rendgenska difrakcija (XRD)</li><li>Pretražna elektronska mikroskopija (SEM i EDS)</li></ul></article>
+          <article class="service"><div class="icon">◈</div><h3>Ispitivanje uređaja i sklopova</h3><p>Mjerenje funkcionalnih svojstava elektroničkih komponenti.</p><ul><li>Električna karakterizacija</li><li>Optička karakterizacija fotosenzora</li></ul></article>
+        </div>
+        <p class="fineprint">Detaljan opseg, dostupnost, uvjeti i cijene usluga definirani su službenim CROCCS katalogom usluga.</p>
+      </div>
+    </section>
+
+    <section class="lab-band" id="infrastruktura">
+      <div class="lab-grid">
+        <div class="lab-copy">
+          <div class="kicker">Istraživačka infrastruktura IRB-a</div>
+          <h2>Laboratoriji koji pretvaraju znanje u rezultate.</h2>
+          <p>Korisnicima je dostupna napredna oprema za analizu materijala na mikro- i nanometarskoj razini, ispitivanje svojstava poluvodiča u širokom temperaturnom rasponu te specijalizirani prostor čiste sobe.</p>
+          <p>Čista soba omogućuje izradu i obradu tankih poluvodičkih slojeva, fotolitografiju, jetkanje i druge postupke važne za razvoj mikroelektroničkih struktura.</p>
+          <a class="btn btn-primary" href="mailto:croccs@fer.hr">Dogovorite razgovor →</a>
+        </div>
+        <div class="lab-visual" aria-hidden="true"><div class="wafer"></div></div>
+      </div>
+    </section>
+
+    <section class="support" id="potpore">
+      <div class="wrap">
+        <div class="support-card">
+          <div><div class="kicker">Prilika za poduzeća</div><h2>Razvijajte i testirajte uz dostupnu potporu.</h2><p>Mikro, mala i srednja poduzeća mogu koristiti usluge CROCCS-a uz državne potpore. Intenzitet potpore ovisi o vrsti usluge: za pojedine savjetodavne usluge i usluge podrške inovacijama može doseći 100 % prihvatljivih troškova, dok se za druge kategorije primjenjuju drukčiji intenziteti.</p></div>
+          <div><div class="support-amount">do 100%<small>za određene kategorije usluga</small></div><a class="btn btn-primary" href="https://croccs.fer.hr/hr/2026/10/28/otvoren-javni-poziv-za-koristenje-usluga-hrvatskog-centra-kompetentnosti-za-poluvodice-2/">Uvjeti i prijava ↗</a></div>
+        </div>
+        <p class="fineprint">Javni poziv otvoren je do 30. lipnja 2027. ili do iskorištenja raspoloživih sredstava. Prije prijave obvezno provjerite važeći tekst poziva, prihvatljivost prijavitelja, usluge i raspoloživa sredstva na službenoj CROCCS stranici.</p>
+      </div>
+    </section>
+
+    <section class="partners">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Zajedno gradimo ekosustav</div><h2>Šest partnera. Jedan poluvodički ekosustav.</h2><p>CROCCS povezuje hrvatsku znanost, visoko obrazovanje i industriju te otvara pristup europskoj mreži centara kompetentnosti, pilot-linijama i platformama za dizajn čipova.</p></div>
+        <div class="partner-list">
+          <span class="partner">FER · koordinator</span><span class="partner">Institut Ruđer Bošković</span><span class="partner">FERIT Osijek</span><span class="partner">PMF Split</span><span class="partner">Institut za fiziku</span><span class="partner">KONČAR – Institut za elektrotehniku</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="logo-section" aria-labelledby="logos-title">
+      <div class="wrap">
+        <div class="logo-heading">
+          <div class="kicker">Institucionalna podrška</div>
+          <h2 id="logos-title">Partneri i financiranje</h2>
+          <p>Projekt CROCCS okuplja vodeće hrvatske znanstvene i obrazovne institucije uz potporu Europske unije i Republike Hrvatske.</p>
+        </div>
+        <div class="logo-grid" aria-label="Logotipi partnera i institucija koje podupiru projekt">
+          <div class="logo-slot"><img src="images/logo-croccs.svg" alt="CROCCS" onerror="this.hidden=true"><span>CROCCS</span></div>
+          <div class="logo-slot"><img src="images/logo-fer.svg" alt="Fakultet elektrotehnike i računarstva" onerror="this.hidden=true"><span>FER</span></div>
+          <div class="logo-slot"><img src="images/logo-irb.svg" alt="Institut Ruđer Bošković" onerror="this.hidden=true"><span>IRB</span></div>
+          <div class="logo-slot"><img src="images/logo-ferit.svg" alt="Fakultet elektrotehnike, računarstva i informacijskih tehnologija Osijek" onerror="this.hidden=true"><span>FERIT</span></div>
+          <div class="logo-slot"><img src="images/logo-pmf-split.svg" alt="Prirodoslovno-matematički fakultet Sveučilišta u Splitu" onerror="this.hidden=true"><span>PMF Split</span></div>
+          <div class="logo-slot"><img src="images/logo-ifs.svg" alt="Institut za fiziku" onerror="this.hidden=true"><span>Institut za fiziku</span></div>
+          <div class="logo-slot"><img src="images/logo-koncar.svg" alt="KONČAR – Institut za elektrotehniku" onerror="this.hidden=true"><span>KONČAR</span></div>
+          <div class="logo-slot"><img src="images/logo-eu.svg" alt="Europska unija" onerror="this.hidden=true"><span>Europska unija</span></div>
+          <div class="logo-slot"><img src="images/logo-rh.svg" alt="Republika Hrvatska" onerror="this.hidden=true"><span>Republika Hrvatska</span></div>
+        </div>
+        <p class="logo-note">Datoteke logotipa smjestite u mapu <code>images</code> uz ovu HTML datoteku. Nazivi datoteka navedeni su u HTML-u i mogu se zamijeniti stvarnim nazivima slika.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="wrap contact-grid">
+        <div><div class="kicker">Pokrenimo suradnju</div><h2>Imate ideju, prototip ili izazov?</h2><p>Javite nam što razvijate i kakva su vam ispitivanja potrebna. CROCCS povezuje vaše razvojne potrebe s laboratorijskom infrastrukturom i stručnjacima partnerskih institucija.</p><a class="btn btn-primary" href="mailto:croccs@fer.hr">Pošaljite upit →</a></div>
+        <div class="contact-box"><strong>CROCCS — opći upiti</strong><p><a href="mailto:croccs@fer.hr">croccs@fer.hr</a></p><hr style="border:0;border-top:1px solid rgba(255,255,255,.18);margin:20px 0"><strong>Institut Ruđer Bošković</strong><p>Bijenička cesta 54<br>10000 Zagreb, Hrvatska</p><a href="https://www.irb.hr/">www.irb.hr ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© <span id="year">2026</span> CROCCS na Institutu Ruđer Bošković</span><span><a href="https://croccs.fer.hr/">Službena stranica CROCCS-a ↗</a> · <a href="https://www.irb.hr/">IRB ↗</a></span></div>
+    <div class="wrap source">Sadržaj je pripremljen prema objavi Instituta Ruđer Bošković „Ruđer otvara laboratorije poduzetnicima za razvoj i testiranje čipova” (2. 12. 2026.) i informacijama iz javnog poziva CROCCS-a. Ova stranica je informativni prijedlog početne stranice, nije službena objava poziva.</div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
